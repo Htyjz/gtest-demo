@@ -1,0 +1,14 @@
+name: GTest CI
+on: push
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: build and run test
+        run: |
+          cmake -B build
+          cmake --build build
+          cd build && ctest --output-on-failure

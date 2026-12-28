@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.14)
+project(gtest_c_demo C CXX)
+
+include(FetchContent)
+FetchContent_Declare(
+  googletest
+  URL https://github.com/google/googletest/archive/refs/tags/v1.15.0.zip
+)
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+
+add_library(calc src/calc.c)
+target_include_directories(calc PUBLIC src)
+
+enable_testing()
+add_executable(calc_test test/calc_test.cpp)
+target_link_libraries(calc_test calc GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(calc_test)
