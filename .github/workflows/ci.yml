@@ -5,10 +5,22 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout
+      - name: Checkout source
         uses: actions/checkout@v4
-      - name: build and run test
+
+      - name: Install dependencies
         run: |
-          cmake -B build
-          cmake --build build
-          cd build && ctest --output-on-failure
+          sudo apt update
+          sudo apt install -y cmake g++ libgtest-dev
+
+      - name: Build
+        run: |
+          mkdir build
+          cd build
+          cmake ..
+          make
+
+      - name: Run tests
+        run: |
+          cd build
+          ctest
